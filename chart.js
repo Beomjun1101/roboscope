@@ -103,8 +103,8 @@ function draw(){
    for(let i=0;i<cycles;i++)curve+=`q${dx/4} -6 ${dx/2} 0 t${dx/2} 0 `;
    html+=`<g pointer-events="none">
      <path stroke="#acb5ba" fill="none" d="M${l} 39V${b}H${r}"/>
-     <path stroke="#808b91" stroke-width="14" fill="none" d="M${start} ${base+20} ${curve}"/>
-     <path stroke="white" stroke-width="11" fill="none" d="M${start} ${base+20} ${curve}"/>
+     <path stroke="#808b91" stroke-width="7" fill="none" d="M${start} ${base+20} ${curve}"/>
+     <path stroke="white" stroke-width="5.4" fill="none" d="M${start} ${base+20} ${curve}"/>
      <text text-anchor="end" x="${l-10}" y="${base+44}">${lowerTick.toLocaleString('ko-KR')}</text>
      <path stroke="#acb5ba" d="M${l-4} ${base+40}h8"/>
      <text text-anchor="end" x="${l-10}" y="${b+4}">0</text>
