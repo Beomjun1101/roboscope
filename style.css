@@ -76,3 +76,7 @@ nav a.current::after,nav a:hover::after{transform:scaleX(1)}
  .reflection h2::before{display:inline;margin-right:10px}
  .reflection p{font-size:15px;line-height:1.85}
 }
+
+#scaleBox:not([hidden]){display:flex;gap:8px;align-items:center;justify-content:space-between;background:#f6f7f8;border-radius:9px;padding:8px 12px;color:#465059;font-size:14px;margin-bottom:10px}
+#scaleSwitch{flex:none;background:white;border:1px solid #ced1d2;color:#272f35}
+@media(max-width:550px){#scaleBox:not([hidden]){padding:8px;font-size:12px}#scaleSwitch{font-size:12px}}

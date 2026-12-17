@@ -63,19 +63,28 @@ function select(i,show=true){
  tip.hidden=!show;
  if(show){tip.textContent=year(i)+' · '+amount(data[i][k],k);const [x,y]=coords[i],half=tip.offsetWidth/2;tip.style.left=Math.max(half,Math.min(graph.clientWidth-half,x))+'px';tip.style.top=y+'px'}
 }
+let zoomBars=true;
+$('scaleSwitch').onclick=()=>{zoomBars=!zoomBars;draw()};
 function draw(){
- const bars=mode==='bar';
+ const bars=mode==='bar',broken=bars&&zoomBars,full=bars&&!broken;
  modes.forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.mode===mode));
- const w=graph.clientWidth,h=w<520?272:310,l=k===1?66:52,r=w-24,b=h-48;
+ const w=graph.clientWidth,h=(w<520?272:310)+(broken?62:0),l=k===1?66:52,r=w-24,b=h-48;
  graph.setAttribute('viewBox',`0 0 ${w} ${h}`);
  $('heading').textContent='연도별 '+labels[k]+' 추이';
  buttons.forEach((el,i)=>{el.classList.toggle('active',i+1===k);el.setAttribute('aria-pressed',i+1===k)});
  const values=k===1?codapY:data.map(row=>row[k]/(k===1?100:1)),step=Math.ceil((Math.max(...values)-Math.min(...values))/4/(k===1?1000:10))*(k===1?1000:10);
- const low=bars?0:k===1?plot.axes.left.min:Math.floor(Math.min(...values)/step)*step,high=bars?(k===1?120000:5000):k===1?plot.axes.left.max:Math.ceil(Math.max(...values)/step)*step;
- const Y=v=>b-(v-low)/(high-low)*(b-39);
+ const low=full?0:k===1?plot.axes.left.min:Math.floor(Math.min(...values)/step)*step,high=full?(k===1?120000:5000):k===1?plot.axes.left.max:Math.ceil(Math.max(...values)/step)*step;
+ const base=broken?b-62:b;
+ const Y=v=>base-(v-low)/(high-low)*(base-39);
+ const lowerTick=k===1?5000:100;
+ $('scaleBox').hidden=!bars;
+ $('scaleNote').textContent=!bars?'':broken?
+   '물결선 구간 생략 · '+lowerTick.toLocaleString('ko-KR')+'~'+low.toLocaleString('ko-KR')+units[k]:
+   '세로축 전체 표시 · 0부터 시작';
+ $('scaleSwitch').textContent=broken?'전체 보기':'차이 확대';
  coords=values.map((v,i)=>[l+(r-l)*(bars?(i+.5)/values.length:(codapX[i]-first[0])/(end[0]-first[0])),Y(v)]);
  let html='<defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="#ff571e" stop-opacity=".18"/><stop offset="1" stop-color="#ff571e" stop-opacity=".015"/></linearGradient></defs><g fill="#59636d" font-size="12"><text x="0" y="17">'+labels[k]+' ('+units[k]+')</text>';
- for(let v=low;v<=high;v+=bars?high/5:k===1?step*0.75:step)html+=`<path stroke="#dfe3e6" stroke-dasharray="4 4" d="M${l} ${Y(v)}H${r}"/><text text-anchor="end" x="${l-10}" y="${Y(v)+4}">${v.toLocaleString('ko-KR')}</text>`;
+ for(let v=low;v<=high;v+=full?high/5:k===1?step*0.75:step)html+=`<path stroke="#dfe3e6" stroke-dasharray="4 4" d="M${l} ${Y(v)}H${r}"/><text text-anchor="end" x="${l-10}" y="${Y(v)+4}">${v.toLocaleString('ko-KR')}</text>`;
  html+=`<line class="guide" stroke="#ff885b" stroke-dasharray="3 4" y2="${b}"/>`;
  const path='M'+coords.join(plot.adornmentsStore.showConnectingLines?' L':' M');
  if(mode==="line")html+=`<path class="wash" fill="url(#area)" d="${path}V${b}H${l}Z"/><path class="trace" fill="none" stroke="#ff571e" stroke-width="3.5" stroke-linejoin="round" d="${path}"/>`;
@@ -87,6 +96,20 @@ function draw(){
    : `<circle class="dot" cx="${x}" cy="${y}" stroke="#ff571e" stroke-width="3"/><circle cx="${x}" cy="${y}" r="21" fill="transparent"/>`;
   html+=`<text x="${x}" y="${b+21}" text-anchor="middle">${data[i][0]}</text><g tabindex="0" role="button" aria-label="${year(i)} ${amount(data[i][k],k)}">${mark}</g>`;
  });
+ if(broken){
+   // Mask the same omitted interval across every column and the vertical axis.
+   const start=l-6,cycles=Math.max(4,Math.round((r-start)/36)),dx=(r-start)/cycles;
+   let curve='';
+   for(let i=0;i<cycles;i++)curve+=`q${dx/4} -6 ${dx/2} 0 t${dx/2} 0 `;
+   html+=`<g pointer-events="none">
+     <path stroke="#acb5ba" fill="none" d="M${l} 39V${b}H${r}"/>
+     <path stroke="#808b91" stroke-width="14" fill="none" d="M${start} ${base+20} ${curve}"/>
+     <path stroke="white" stroke-width="11" fill="none" d="M${start} ${base+20} ${curve}"/>
+     <text text-anchor="end" x="${l-10}" y="${base+44}">${lowerTick.toLocaleString('ko-KR')}</text>
+     <path stroke="#acb5ba" d="M${l-4} ${base+40}h8"/>
+     <text text-anchor="end" x="${l-10}" y="${b+4}">0</text>
+   </g>`;
+ }
  graph.innerHTML=html+'</g>';
  graph.querySelectorAll('[role=button]').forEach((p,i)=>{p.onpointerenter=p.onclick=p.onfocus=()=>select(i);p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(i)}}});
  select(+slider.value,false);
