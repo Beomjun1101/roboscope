@@ -1,16 +1,10 @@
-<!doctype html><html lang="ko"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RoboScope | 국내 로봇산업 성장 추세 분석</title>
-<style>
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:white;color:#191e23;font:16px/1.6 "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;letter-spacing:-.035em;word-break:keep-all;--o:#ff571e;--line:#dfe2e1}main,header>div,footer{width:min(1160px,91%);margin:auto}header{background:white;border-bottom:1px solid var(--line)}header>div,nav,.flex,.brand,.label,.tabs{display:flex;align-items:center}header>div,.flex{justify-content:space-between}header>div{height:74px}a{color:inherit;text-decoration:none}.brand{font:bold 24px Arial;letter-spacing:-1.1px;gap:9px}nav{gap:40px;font-weight:600;font-size:15px;color:#585f65}nav a:hover,nav a:first-child{color:#e54609}.download{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;border:1px solid #ced1d2;border-radius:8px;padding:9px 15px}.download:hover{background:#f1f3f3}
-.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:24px 0 16px}.eyebrow,small{font:600 12px monospace;letter-spacing:1.2px;color:#ce410a}.eyebrow:before{content:"";display:inline-block;width:25px;height:2px;background:var(--o);vertical-align:middle;margin-right:11px}h1{font-size:clamp(42px,4.55vw,66px);line-height:1.13;letter-spacing:-.065em;margin:18px 0}h1 span{color:var(--o)}p{color:#565e65;margin:0}.drawing{width:100%;display:block}.stats,.charts,.topics{display:grid;gap:18px;grid-template-columns:repeat(3,1fr)}article{background:white;border:1px solid var(--line);border-radius:15px;padding:25px;min-width:0}.stats article{padding:21px 25px}.label{gap:10px;color:#4d565f;font-size:15px;font-weight:600}.label svg{color:#ed4c12;background:#fff1e9;border-radius:9px;padding:7px;width:34px;height:34px}.value{font-size:22px;font-weight:700;margin:8px 0 2px}.value b{font:bold 34px Arial;letter-spacing:-1.4px}.stats p{font-size:14px}.up{color:#dc440b;font-weight:700;margin-right:7px}.charts{grid-template-columns:1.22fr 1fr;margin:18px 0 48px}h2,h3{margin:0;letter-spacing:-.05em}h2{font-size:22px}.tabs{background:#f1f3f3;border-radius:8px;padding:3px}button,select{font-weight:600;font-family:inherit;cursor:pointer;border:none;background:none;color:#596169;padding:7px 11px;border-radius:6px}button.active{background:white;box-shadow:0 1px 4px #0002;color:#191e23;font-weight:bold}select{border:1px solid var(--line);color:#222}.unit{font-size:13px;color:#68717a;margin:17px 0 5px}.plot{display:block;width:100%;overflow:visible}.bar{display:grid;grid-template-columns:131px 1fr 60px;align-items:center;font-size:14px;gap:8px;height:36px}.bar i{height:12px;background:#ff875e;border-radius:3px}.bar:first-child i{background:var(--o)}.bar b{text-align:right;font:600 14px Arial}.charts p{border-top:1px solid var(--line);padding-top:15px;font-size:14px;margin-top:18px}.charts article{display:flex;flex-direction:column}.visual{flex:1;display:grid;align-content:center}.topics{margin:20px 0}.topics h3{margin:8px 0}.topics p,details{font-size:15px}details{padding:20px 0;border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:700}table{width:100%;text-align:right;white-space:nowrap;border-collapse:collapse;margin:16px 0}td,th{padding:9px;border-bottom:1px solid var(--line)}tr>:first-child{text-align:left}footer{padding:18px 0 35px;color:#656e76;font-size:13px}
-@media(max-width:970px){nav{gap:18px}.stats article,article{padding:16px}.value b{font-size:26px}.value{font-size:18px}.charts{grid-template-columns:1fr 1fr}.hero p{font-size:14px}h2{font-size:19px}.bar{grid-template-columns:119px 1fr 54px;font-size:13px}}
-@media(max-width:800px){nav{display:none}.charts,.topics,.hero,.stats{grid-template-columns:1fr}.hero{padding-top:34px}.drawing{max-width:460px;margin:auto}.stats,.charts,.topics{gap:10px}.stats article{display:grid;grid-template-columns:auto auto;align-items:center;padding:13px}.value,.stats p{text-align:right;margin:0}.stats p{grid-column:1/3;font-size:12px}.value b{font-size:22px}.label{font-size:13px;gap:5px}.label svg{width:27px;height:27px;padding:5px}.brand{font-size:20px}.download{font-size:12px;padding:8px}.charts{margin-top:10px}.flex{flex-wrap:wrap;gap:6px}button{padding:6px}.bar{gap:4px}.eyebrow{font-size:11px}}
-.question{margin-top:21px;font-size:15px;font-weight:bold}.question b{display:inline-block;color:#d94006;margin-right:12px}.stats article, #trend{box-shadow:0 4px 16px #15243506}.stats article{border-top:3px solid #232a31}.stats article:nth-child(2){border-top-color:var(--o)}.stats article:nth-child(2) .value{color:#e74910}
-#trend{margin:20px 0 36px;padding:28px 32px}.chart{position:relative;margin:6px auto 0}#graph{display:block;width:100%;overflow:visible}#tip{position:absolute;transform:translate(-50%,-115%);white-space:nowrap;color:white;background:#20262c;font-size:13px;padding:6px 11px;border-radius:7px;pointer-events:none}#explore{display:grid;grid-template-columns:1fr auto auto;gap:38px;align-items:center;background:#f6f7f8;border-radius:12px;padding:18px 24px}input{accent-color:var(--o);width:100%;margin:10px 0;cursor:pointer}output{font-weight:700;font-size:19px}#explore strong{display:block;font-size:21px}#explore p{font-size:14px}#change{color:#cf400b}#source,#career{padding:23px 0;border-top:1px solid var(--line)}#source p,#career p{margin-top:9px}#source a{text-decoration:underline}button{font-size:14px}button.active{color:#fff;background:#222a31}#source{margin-bottom:35px}
-@media(max-width:800px){#trend{padding:16px 12px}.question{font-size:14px}#explore{grid-template-columns:1fr 1fr;gap:10px;padding:13px}#explore>div:first-child{grid-column:1/-1}#explore strong{font-size:16px}#tip{font-size:12px}.stats article{border-top:1px solid var(--line);border-left:3px solid #222a31}.stats article:nth-child(2){border-color:var(--line);border-left-color:var(--o)}.drawing{max-width:340px}.stats p{margin-top:4px}.hero{padding-bottom:6px}.hero p{line-height:1.7}.value b{font-size:20px}}
-</style>
+<!doctype html><html lang="ko"><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport"  content="width=device-width, initial-scale=1"><title>RoboScope | 국내 로봇산업 성장 추세 분석</title>
+<link rel="stylesheet" href="style.css">
 <header><div><a href="#" class="brand"><svg width="34" height="37" viewBox="0 0 34 38" fill="#ff571e"><path fill-rule="evenodd" d="M17 0 34 10V28L17 38 0 28V10ZM17 8 7 14V24L17 30 27 24V14Z"/><circle cx="17" cy="19" r="5"/></svg>RoboScope</a><nav><a href="#overview">탐구 개요</a><a href="#trend">연도별 그래프</a><a href="#career">나의 계획</a><a href="#source">데이터 출처</a></nav><a class="download" href="#explore">연도별 탐색　↓</a></div></header>
 <main id="overview"><section class="hero"><div><div class="eyebrow">기계공학 진로 탐구 &nbsp; / &nbsp; <span id="period"></span></div><h1>국내 로봇산업<br>성장 추세 분석<span>.</span></h1><p id="intro"></p><div class="question"><b>탐구 질문</b>국내 로봇산업의 매출과 사업체 수는 어떻게 변했을까?</div></div>
-<svg class="drawing" viewBox="0 0 580 350" role="img" aria-label="다관절 산업용 로봇 팔 설계도">
+<div class="machine"><svg class="drawing" viewBox="0 0 580 350" role="img" aria-label="다관절 산업용 로봇 팔 설계도">
 <defs>
 <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24V0H24" fill="none" stroke="#c9d0cf" stroke-width=".8"/></pattern>
 <radialGradient id="fade"><stop offset=".55" stop-color="white"/><stop offset="1"/></radialGradient><mask id="mask"><ellipse cx="290" cy="175" rx="350" ry="229" fill="url(#fade)"/></mask>
@@ -21,79 +15,29 @@
 <g stroke="#ff571e" fill="none" stroke-width="1.5"><path stroke-dasharray="6 5" d="M84 172A144 144 0 0 1 275 34M419 59a89 89 0 0 1 79 79M175 250a95 95 0 0 1-94-53"/><path d="m80 161 4 13 7-11m394-33 12 10 3-14"/></g>
 <g stroke="#262e31" stroke-width="2" stroke-linejoin="round" fill="#f9faf7">
 <path d="M299 318v-13l22-12h128l20 12v13Z" fill="#bec6c7"/><path d="M299 305h170v10H299Z"/><path d="M316 304l9-31h118l10 31Z"/><path fill="#ff6326" d="M322 283h124l2 8H320Z"/><path d="M330 273v-18h108v18z" fill="#4b5356"/><path d="M338 265v-37l32-22h50l11 59Z"/>
-<path d="M359 216 414 92l50 22-3 48-46 91Z" fill="#b8bfc0"/><path d="M349 219 404 105q22-42 56-14l10 31-57 129Z"/><path d="M401 215l-27-12 36-76 30 14Z" fill="#d8dedd"/><path d="M417 150l9 4-26 55-10-4Z" fill="#ff6326"/>
-<path d="M453 132Q511 196 431 237M234 62C268 0 341 66 411 74Q460 79 463 110" fill="none" stroke-width="10"/><path d="M453 132Q511 196 431 237M234 62C268 0 341 66 411 74Q460 79 463 110" fill="none" stroke="#919a9a" stroke-width="3"/>
+<g id="part"><rect x="-14" y="-14" width="28" height="28" rx="3" fill="#ff6326"/><circle r="7"/><path d="M-10 -10h20" stroke="white"/></g>
+<g id="shoulder"><path d="M359 216 414 92l50 22-3 48-46 91Z" fill="#b8bfc0"/><path d="M349 219 404 105q22-42 56-14l10 31-57 129Z"/><path d="M401 215l-27-12 36-76 30 14Z" fill="#d8dedd"/><path d="M417 150l9 4-26 55-10-4Z" fill="#ff6326"/>
+<path d="M453 132Q511 196 431 237" fill="none" stroke-width="10"/><path d="M453 132Q511 196 431 237" fill="none" stroke="#919a9a" stroke-width="3"/><g id="elbow"><path d="M234 62C268 0 341 66 411 74Q460 79 463 110" fill="none" stroke-width="10"/><path d="M234 62C268 0 341 66 411 74Q460 79 463 110" fill="none" stroke="#919a9a" stroke-width="3"/>
 <path d="M212 91 428 146 449 78 230 40Z" fill="#b9c1c1"/><path d="m213 84 205 55 27-57-212-46-22 10Z"/><path d="m254 54 146 34-10 28-142-37Z" fill="#e0e4e2"/><path d="m257 69 136 33-3 14-142-37Z" fill="#ff642a"/><path d="m346 79-4 13m11-11-4 13m11-11-4 13m11-11-4 13m11-11-4 13"/>
-<use href="#joint" transform="translate(433 112) scale(1.12)"/><use href="#joint" transform="translate(384 232) scale(1.08)"/>
-<g transform="translate(220 65) rotate(39)"><path d="M-21 0h42v82h-42Z" fill="#c0c7c7"/><path d="M-23 18h40v54h-40Z"/><path d="M-23 54h40v10h-40Z" fill="#ff6326"/><path d="M-17 81h34v15h-34Z" fill="#4c5558"/><path d="M-29 96h58v19h-58Z"/><path d="M-22 115h12l-10 21 6 23h-8l-11-24Zm44 0H10l10 21-6 23h8l11-24Z" fill="#c4cbca"/><circle cy="105" r="5" fill="#ff6326"/></g><use href="#joint" transform="translate(220 65) scale(.82)"/>
+<use href="#joint" transform="translate(433 112) scale(1.12)"/>
+<g id="wrist"><path d="M-21 0h42v82h-42Z" fill="#c0c7c7"/><path d="M-23 18h40v54h-40Z"/><path d="M-23 54h40v10h-40Z" fill="#ff6326"/><path d="M-17 81h34v15h-34Z" fill="#4c5558"/><path d="M-29 96h58v19h-58Z"/><path id="jawL" d="M-22 115h12l-4 20v24h-8l-6-24Z" fill="#c4cbca"/><path id="jawR" d="M22 115H10l4 20v24h8l6-24Z" fill="#c4cbca"/><circle cy="105" r="5" fill="#ff6326"/></g><use href="#joint" transform="translate(220 65) scale(.82)"/></g></g><use href="#joint" transform="translate(384 232) scale(1.08)"/>
 </g>
-<g font-family="monospace" font-size="11" fill="#667074"><text x="78" y="302">INDUSTRIAL ROBOT ARM</text><text x="518" y="173">Z</text></g></svg></section>
+<g font-family="monospace" font-size="11" fill="#667074"><text x="78" y="341">INDUSTRIAL ROBOT ARM</text><text x="518" y="173">Z</text></g></svg><button id="motion" type="button">Ⅱ 일시정지</button></div></section>
 <section class="stats" id="stats"></section>
 <article id="trend"><div class="flex"><h2 id="heading"></h2><div class="tabs"><button>매출액</button><button>사업체 수</button></div></div>
-<p class="unit">그래프의 점에 마우스를 올리거나 눌러 보세요.</p>
+<div class="flex controls"><p class="unit">점이나 막대를 선택하면 해당 연도의 값이 표시됩니다.</p>
+<div class="modes" role="group" aria-label="그래프 종류">
+<button data-mode="line"><svg viewBox="0 0 20 20"><path d="M2 16L8 8l4 4 6-9"/></svg>꺾은선</button>
+<button data-mode="bar"><svg viewBox="0 0 20 20"><path stroke-width="4" d="M4 18V9m6 9V2m6 16V6"/></svg>막대</button>
+<button data-mode="scatter"><svg viewBox="0 0 20 20"><path stroke-linecap="round" stroke-width="4" d="M3 15h.1M8 7h.1M13 11h.1M17 4h.1"/></svg>점</button>
+</div></div>
 <div class="chart"><svg id="graph" role="group" aria-labelledby="heading"></svg><div id="tip" hidden></div></div>
-<div id="explore"><div><div class="flex"><output id="selected" for="slider"></output><p>연도 선택</p></div><input type="range" id="slider" min="0" aria-label="연도 선택"></div><div><p id="type"></p><strong id="amount"></strong></div><div><p>전년 대비</p><strong id="change"></strong></div></div><div class="flex" style="margin-top:16px"><p style="font-size:13px">CODAP에서 만든 매출 그래프를 화면 크기에 맞춰 표시합니다.</p><a class="download" style="font-size:13px" id="codap" download="로봇산업 매출 추이.codap">CODAP 원본 다운로드 ↓</a></div></article>
-<p id="result" style="margin:0 0 26px"></p><section id="career"><h2>알게 된 점과 나의 계획</h2><p>(작성 필요)</p></section>
+<div id="explore"><div><div class="flex"><output id="selected" for="slider"></output><p>연도 선택</p></div><input type="range" id="slider" min="0" aria-label="연도 선택"></div><div><p id="type"></p><strong id="amount"></strong></div><div><p>전년 대비</p><strong id="change"></strong></div></div><div class="flex" id="credit"><p>CODAP 원본에는 연도별 매출 꺾은선그래프가 들어 있습니다.</p><a class="download" id="codap" download="로봇산업 매출 추이.codap">CODAP 원본 다운로드 ↓</a></div></article>
+<p id="result"></p><section id="career"><h2>알게 된 점과 나의 계획</h2><p>(작성 필요)</p></section>
 <section id="source"><h2>데이터 출처</h2><p id="sourceText"></p>
 <details><summary>원자료와 계산 방법</summary><table id="table"></table><p>매출액은 원본의 백만원 단위를 억 원으로 환산했습니다. 전년 대비 변화량은 해당 연도 값에서 직전 연도 값을 뺀 결과입니다.</p></details></section></main>
-<script>
-const data=[[2020, 9184506, 4340], [2021, 9558678, 4471], [2022, 10089068, 4505], [2023, 10256795, 4521], [2024, 10488278, 4509]]; // 연도, 전체 매출액(백만원), 사업체 수(개)
-const codap={"key":"DOC_b3AudVqGmN97","type":"CODAP","version":"3.2.1","build":"3132","createdAt":0,"properties":{},"content":{"rowMap":{"TROWxqYZJG8qDVtZ":{"id":"TROWxqYZJG8qDVtZ","type":"free","tiles":{"TABL878763369997179":{"tileId":"TABL878763369997179","x":5,"y":5,"width":245,"height":234,"zIndex":2},"GRPH620123174479300":{"tileId":"GRPH620123174479300","x":255,"y":5,"width":702,"height":490,"zIndex":3}},"maxZIndex":3}},"rowOrder":["TROWxqYZJG8qDVtZ"],"tileMap":{"TABL878763369997179":{"id":"TABL878763369997179","name":"","content":{"type":"CaseTable","columnWidths":{"ATTR166116945593774":61,"ATTR544043649197991":64,"ATTR930741330297004":61},"rowHeights":{},"horizontalScrollOffset":0}},"GRPH620123174479300":{"id":"GRPH620123174479300","name":"","content":{"type":"Graph","id":"GRCM442883328033459","layers":[{"id":"LAYRyG7EP7onSuM2","type":"graphPointLayer","layerIndex":0,"dataConfiguration":{"id":"GDCONiByw2RWwntEz","type":"graphDataConfigurationType","_attributeDescriptions":{"x":{"attributeID":"ATTR166116945593774"}},"dataset":"DATA640442773698446","metadata":"SHARLTfwI0Y8D1df","hiddenCases":[],"legendQuantiles":[],"primaryRole":"x","_yAttributeDescriptions":[{"attributeID":"ATTR544043649197991"}]}}],"pointDescription":{"_itemColors":["#e6805b"],"_itemStrokeColor":"#ffffff","_itemStrokeSameAsFill":false,"_pointSizeMultiplier":0.5,"pointsHaveBeenReduced":true},"plotBackgroundColor":"#ffffff","plotBackgroundOpacity":1,"isTransparent":false,"adornmentsStore":{"adornments":[],"defaultFontSize":12,"interceptLocked":false,"showConnectingLines":true,"showMeasureLabels":false,"showResidualPlot":false,"showSquaresOfResiduals":false},"axes":{"bottom":{"type":"numeric","place":"bottom","scale":"linear","min":2019.75,"max":2024.75},"left":{"type":"numeric","place":"left","scale":"linear","min":89000,"max":107000}},"plot":{"type":"scatterPlot"},"showParentToggles":false}}},"sharedModelMap":{"SHAR7ewsWdhtfole":{"sharedModel":{"type":"GlobalValueManager","id":"SHAR7ewsWdhtfole","globals":{}},"tiles":[]},"SHARyu1tI528NUPq":{"sharedModel":{"type":"SharedDataSet","id":"SHARyu1tI528NUPq","providerId":"","dataSet":{"id":"DATA640442773698446","name":"clipboard data","_title":"clipboard data","collections":[{"id":"COLL497182907005112","name":"cases","attributes":["ATTR166116945593774","ATTR544043649197991","ATTR930741330297004"],"_groupKeyCaseIds":[["ITEM473662636138851","CASE697965867533160"],["ITEM113503139632053","CASE550108437954201"],["ITEM854438482536688","CASE526111588991766"],["ITEM8566239799949","CASE759526658174808"],["ITEM757072418352582","CASE234711539420386"]]}],"attributesMap":{"ATTR166116945593774":{"id":"ATTR166116945593774","name":"연도","clientKey":"","values":[]},"ATTR544043649197991":{"id":"ATTR544043649197991","name":"매출액(억원)","clientKey":"","values":[]},"ATTR930741330297004":{"id":"ATTR930741330297004","name":"사업체수(개)","clientKey":"","values":[]}},"_itemIds":["ITEM473662636138851","ITEM113503139632053","ITEM854438482536688","ITEM8566239799949","ITEM757072418352582"],"snapSelection":[],"setAsideItemIds":[]}},"provider":"TABL878763369997179","tiles":["TABL878763369997179","GRPH620123174479300"]},"SHARLTfwI0Y8D1df":{"sharedModel":{"type":"SharedCaseMetadata","id":"SHARLTfwI0Y8D1df","data":"DATA640442773698446","description":"","source":"Importer","importDate":"2026-12-17T05:18:42.687Z","collections":{},"attributes":{"ATTR166116945593774":{},"ATTR544043649197991":{},"ATTR930741330297004":{}},"caseTableTileId":"TABL878763369997179","lastShownTableOrCardTileId":"TABL878763369997179"},"provider":"TABL878763369997179","tiles":["TABL878763369997179","GRPH620123174479300"]}}},"revisionId":"OKE2zqHrTYvOFkkMvjEkA","metadata":{}};
-const model=Object.values(codap.content.sharedModelMap).find(m=>m.sharedModel.dataSet).sharedModel.dataSet;
-const plot=Object.values(codap.content.tileMap).find(m=>m.content.type==='Graph').content;
-const config=plot.layers[0].dataConfiguration;
-Object.values(model.attributesMap).forEach((attr,i)=>attr.values=data.map(r=>String(i===1?r[i]/100:r[i])));
-const codapX=model.attributesMap[config._attributeDescriptions.x.attributeID].values.map(Number);
-const codapY=model.attributesMap[config._yAttributeDescriptions[0].attributeID].values.map(Number);
-document.getElementById('codap').href=URL.createObjectURL(new Blob([JSON.stringify(codap)],{type:'application/octet-stream'}));
-const $=id=>document.getElementById(id), last=data.length-1, first=data[0], end=data[last];
-const year=i=>data[i][0]+'년', delta=(i,k)=>data[i][k]-data[i-1][k];
-const fmt=(v,k=1)=> (k===1?v/100:v).toLocaleString('ko-KR',{maximumFractionDigits:2});
-const units=['','억 원','개'], labels=['','매출액','사업체 수'];
-const amount=(v,k=1)=>fmt(v,k)+' '+units[k];
-const peak=data.map((_,i)=>i).slice(1).reduce((a,b)=>delta(b,1)>delta(a,1)?b:a);
-const gain=end[1]-first[1], period=first[0]+'–'+end[0];
-$('period').textContent=period;
-$('intro').textContent=year(0)+'부터 '+year(last)+'까지 국내 로봇산업의 변화를 살펴봅니다.';
-$('result').textContent=year(0)+'부터 '+year(last)+'까지 매출은 '+amount(gain)+' 늘었습니다. '+year(last)+'에는 전년보다 매출이 '+amount(delta(last,1))+' 늘었지만 사업체는 '+amount(-delta(last,2),2)+' 줄었습니다.';
-const icons=['M3 20V9h4v11zm7 0V4h4v16zm7 0V7h4v13z','M2 18l7-7 4 4 9-10m-7 0h7v7','M3 5h18v16H3zM7 2v6m10-6v6M3 11h18m-12 5 2 2 4-4'];
-$('stats').innerHTML=[
- [year(last)+' 총매출',fmt(end[1]),units[1],year(0)+' 매출 '+amount(first[1])],
- [(end[0]-first[0])+'년간 매출 증가액','+'+fmt(gain),units[1],year(0)+' 대비 '+(gain/first[1]*100).toFixed(1)+'% 증가'],
- ['매출 증가액이 가장 큰 해',data[peak][0],'년','전년 대비 '+amount(delta(peak,1))+' 증가']
-].map(([name,v,u,note],i)=>`<article><div class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="${icons[i]}"/></svg>${name}</div><div class="value"><b>${v}</b> ${u}</div><p>${note}</p></article>`).join('');
-$('sourceText').textContent='제공된 「로봇산업 매출 현황」 CSV의 전체 소계 행을 사용했습니다. ('+period+')';
-$('table').innerHTML='<tr><th>연도</th><th>매출액(억 원)</th><th>사업체 수(개)</th></tr>'+data.map(([y,v,n])=>'<tr><td>'+y+'</td><td>'+fmt(v)+'</td><td>'+fmt(n,2)+'</td></tr>').join('');
-const slider=$('slider'), graph=$('graph'),tip=$('tip'),buttons=document.querySelectorAll('button');
-let k=1,coords=[];
-slider.max=last;slider.value=last;
-function select(i,show=true){
- slider.value=i;slider.setAttribute('aria-valuetext',year(i));
- $('selected').textContent=year(i);$('type').textContent=labels[k];$('amount').textContent=amount(data[i][k],k);
- $('change').textContent=i?(delta(i,k)>0?'+':'')+amount(delta(i,k),k):'전년 자료 없음';
- graph.querySelectorAll('.dot').forEach((p,j)=>{p.setAttribute('fill',i===j?'#ff571e':'white');p.setAttribute('r',i===j?7:5)});
- tip.hidden=!show;
- if(show){tip.textContent=year(i)+' · '+amount(data[i][k],k);const [x,y]=coords[i],half=tip.offsetWidth/2;tip.style.left=Math.max(half,Math.min(graph.clientWidth-half,x))+'px';tip.style.top=y+'px'}
-}
-function draw(){
- const w=graph.clientWidth,h=w<520?272:310,l=k===1?66:52,r=w-24,b=h-48;
- graph.setAttribute('viewBox',`0 0 ${w} ${h}`);
- $('heading').textContent='연도별 '+labels[k]+' 추이';
- buttons.forEach((el,i)=>{el.classList.toggle('active',i+1===k);el.setAttribute('aria-pressed',i+1===k)});
- const values=k===1?codapY:data.map(row=>row[k]/(k===1?100:1)),step=Math.ceil((Math.max(...values)-Math.min(...values))/4/(k===1?1000:10))*(k===1?1000:10);
- const low=k===1?plot.axes.left.min:Math.floor(Math.min(...values)/step)*step,high=k===1?plot.axes.left.max:Math.ceil(Math.max(...values)/step)*step;
- const Y=v=>b-(v-low)/(high-low)*(b-39);
- coords=values.map((v,i)=>[l+(r-l)*(codapX[i]-first[0])/(end[0]-first[0]),Y(v)]);
- let html='<defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="#ff571e" stop-opacity=".18"/><stop offset="1" stop-color="#ff571e" stop-opacity=".015"/></linearGradient></defs><g fill="#59636d" font-size="12"><text x="0" y="17">'+labels[k]+' ('+units[k]+')</text>';
- for(let v=low;v<=high;v+=k===1?step*0.75:step)html+=`<path stroke="#dfe3e6" stroke-dasharray="4 4" d="M${l} ${Y(v)}H${r}"/><text text-anchor="end" x="${l-10}" y="${Y(v)+4}">${v.toLocaleString('ko-KR')}</text>`;
- const path='M'+coords.join(plot.adornmentsStore.showConnectingLines?' L':' M');
- html+=`<path fill="url(#area)" d="${path}V${b}H${l}Z"/><path fill="none" stroke="#ff571e" stroke-width="3.5" stroke-linejoin="round" d="${path}"/><text x="${(l+r)/2}" y="${h-3}" text-anchor="middle">연도 (년)</text>`;
- coords.forEach(([x,y],i)=>html+=`<text x="${x}" y="${b+21}" text-anchor="middle">${data[i][0]}</text><g tabindex="0" role="button" aria-label="${year(i)} ${amount(data[i][k],k)}" style="cursor:pointer"><circle class="dot" cx="${x}" cy="${y}" stroke="#ff571e" stroke-width="3"/><circle cx="${x}" cy="${y}" r="21" fill="transparent"/></g>`);
- graph.innerHTML=html+'</g>';
- graph.querySelectorAll('[role=button]').forEach((p,i)=>{p.onpointerenter=p.onclick=p.onfocus=()=>select(i);p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(i)}}});
- select(+slider.value,false);
-}
-buttons.forEach((btn,i)=>btn.onclick=()=>{k=i+1;draw()});
-slider.oninput=()=>select(+slider.value);graph.onpointerleave=e=>{if(e.pointerType==='mouse')tip.hidden=true};
-new ResizeObserver(draw).observe(graph.parentElement);draw();
-</script></html>
+<script src="data.js" defer></script>
+<script src="codap.js" defer></script>
+<script src="chart.js" defer></script>
+<script src="motion.js" defer></script>
+</html>
