@@ -3,7 +3,7 @@ const effects=(()=>{
   const button=document.getElementById('sound');
   const label=button.querySelector('span');
   const key=new Audio('sounds/switch.wav');
-  const motor=new Audio('sounds/motor.wav');
+  const motor=new Audio('sounds/motor.wav?v=gear1');
   motor.loop=true;
   let enabled=false,visible=false,running=false,phase=0;
   function display(){
