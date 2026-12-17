@@ -1,59 +1,49 @@
 "use strict";
 const effects=(()=>{
-  const toggle=document.getElementById('sound');
-  const label=toggle.querySelector('span');
-  const clips=new Map();
-  const arm=new Set(['reach','lift','travel','return','grip','release','place']);
-  let enabled=false,visible=false,lastTick=-Infinity;
-  const observer=new IntersectionObserver(([entry])=>{
+  const button=document.getElementById('sound');
+  const label=button.querySelector('span');
+  const key=new Audio('sounds/switch.wav');
+  const motor=new Audio('sounds/motor.wav');
+  motor.loop=true;
+  let enabled=false,visible=false,running=false,phase=0;
+  function display(){
+    button.setAttribute('aria-pressed',String(enabled));
+    label.textContent=enabled?'효과음 켜짐':'효과음 켜기';
+  }
+  function failed(error){
+    if(error.name==='AbortError'||!enabled)return;
+    enabled=false;
+    motor.pause();key.pause();display();
+    label.textContent='소리 다시 켜기';
+  }
+  function sync(){
+    if(!enabled||!running||!visible||document.hidden){motor.pause();return}
+    motor.currentTime=phase;
+    motor.play().catch(failed);
+  }
+  // The sound follows the arm's seven-second travel cycle, including rests.
+  function position(ms){
+    phase=(ms%7000)/1000;
+    if(!motor.paused&&motor.readyState>=2&&!motor.seeking){
+      const drift=Math.abs(motor.currentTime-phase);
+      if(drift>.16&&drift<6.84)motor.currentTime=phase;
+    }
+  }
+  new IntersectionObserver(([entry])=>{
     visible=entry.isIntersecting&&entry.intersectionRatio>=.1;
-    if(!visible)stop('arm');
-  },{threshold:[0,.1]});
-  observer.observe(document.querySelector('.drawing'));
-  function clip(name){
-    if(!clips.has(name)){
-      const audio=new Audio('sounds/'+name+'.wav');
-      audio.preload='auto';
-      clips.set(name,audio);
-    }
-    return clips.get(name);
-  }
-  clip('on');
-  function stop(group){
-    for(const [name,audio] of clips){
-      if(!group||group==='arm'&&arm.has(name))audio.pause();
-    }
-  }
-  function display(message){
-    toggle.setAttribute('aria-pressed',String(enabled));
-    label.textContent=message||(enabled?'효과음 켜짐':'효과음 켜기');
-  }
-  function play(event,index=0){
-    if(!enabled||document.hidden||arm.has(event)&&!visible)return;
-    if(event==='year'){
-      const now=performance.now();
-      if(now-lastTick<45)return;
-      lastTick=now;
-      event+=''+index;
-    }
-    const audio=clip(event);
-    audio.currentTime=0;
-    audio.play().catch(error=>{
-      if(!enabled||error.name==='AbortError')return;
-      enabled=false;stop();display('소리 다시 켜기');
-    });
-  }
-  toggle.onclick=()=>{
+    sync();
+  },{threshold:[0,.1]}).observe(document.querySelector('.drawing'));
+  document.addEventListener('visibilitychange',sync);
+  button.onclick=()=>{
     enabled=!enabled;
-    display();
-    if(!enabled){stop();return}
-    play('on');
-    for(const name of [...arm,'nav','pause','resume','line','bar','scatter','metric','details'])clip(name);
-    data.forEach((_,i)=>clip('year'+i));
+    if(!enabled)key.pause();
+    display();sync();
   };
+  document.addEventListener('click',event=>{
+    if(!enabled||!event.target.closest('button'))return;
+    key.currentTime=0;
+    key.play().catch(failed);
+  });
   display();
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
-  document.querySelectorAll('header a').forEach(a=>a.addEventListener('click',()=>play('nav')));
-  document.querySelector('details').addEventListener('toggle',()=>play('details'));
-  return {play,stop};
+  return {position,setRunning(value){running=value;sync()}};
 })();

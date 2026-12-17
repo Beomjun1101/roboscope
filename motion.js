@@ -33,24 +33,19 @@
    transform('part',`translate(${start+(finish-start)*transfer} ${304-75*lift+75*lower})`);
  }
  let running=false,elapsed=0,previous,frame;
- const cues=[[50,'reach'],[1970,'grip'],[2070,'lift'],[2680,'travel'],[4640,'place'],[4820,'release'],[5190,'return']];
  function tick(now){
-   const before=elapsed;
    if(previous!==undefined)elapsed+=Math.min(64,now-previous);
-   for(const [time,event] of cues){
-     const boundary=Math.floor(elapsed/7000)*7000+time;
-     if(before<boundary&&elapsed>=boundary)effects.play(event);
-   }
+   effects.position(elapsed);
    previous=now;render(elapsed);frame=requestAnimationFrame(tick);
  }
  function setRunning(enabled){
-   if(!enabled)effects.stop('arm');
+   effects.setRunning(enabled);
    running=enabled;cancelAnimationFrame(frame);previous=undefined;
    button.textContent=running?'Ⅱ 일시정지':'▶ 재생';
    button.setAttribute('aria-label','로봇 팔 '+(running?'일시정지':'재생'));
    if(running)frame=requestAnimationFrame(tick);
  }
  render(0);setRunning(!reduce.matches);
- button.onclick=()=>{setRunning(!running);effects.play(running?'resume':'pause')};
+ button.onclick=()=>setRunning(!running);
  reduce.addEventListener('change',()=>setRunning(!reduce.matches));
 })();
