@@ -77,6 +77,18 @@ nav a.current::after,nav a:hover::after{transform:scaleX(1)}
  .reflection p{font-size:15px;line-height:1.85}
 }
 
-#scaleBox:not([hidden]){display:flex;gap:8px;align-items:center;justify-content:space-between;background:#f6f7f8;border-radius:9px;padding:8px 12px;color:#465059;font-size:14px;margin-bottom:10px}
-#scaleSwitch{flex:none;background:white;border:1px solid #ced1d2;color:#272f35}
-@media(max-width:550px){#scaleBox:not([hidden]){padding:8px;font-size:12px}#scaleSwitch{font-size:12px}}
+
+
+@media(max-width:550px){}
+
+#trend [hidden]{display:none}
+.sources{display:flex;gap:22px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.sources button{border-radius:0;padding:6px 4px 12px;font-size:16px;font-weight:700;border-bottom:3px solid transparent}
+.sources [aria-pressed=true]{border-color:var(--o);color:#c53c00}
+#fullChart{display:block;cursor:zoom-in}
+#originalChart{display:block;width:100%;max-width:950px;margin:0 auto;height:auto}
+#originalChart.codapPlot{max-width:770px}
+#credit{margin:18px 0;flex-wrap:wrap}
+#openChart{font-weight:600;color:#4a545c;padding:7px 0}
+#credit a:hover{text-decoration:underline}
+@media(max-width:550px){#credit{gap:6px}#credit a{font-size:12px}.sources button{font-size:15px}}
