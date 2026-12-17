@@ -30,7 +30,7 @@ $('table').innerHTML='<tr><th>연도</th><th>매출액(억 원)</th><th>사업�
 const slider=$('slider'), graph=$('graph'),tip=$('tip'),buttons=document.querySelectorAll('.tabs button');
 const modes=document.querySelectorAll('.modes button');
 let mode='line';
-modes.forEach(btn=>btn.onclick=()=>{mode=btn.dataset.mode;draw()});
+modes.forEach(btn=>btn.onclick=()=>{if(mode===btn.dataset.mode)return;mode=btn.dataset.mode;effects.play(mode);draw()});
 let k=1,coords=[];
 const minimal=matchMedia('(prefers-reduced-motion: reduce)');
 function animateOnce(target,frames,duration,delay=0){
@@ -55,6 +55,7 @@ function select(i,show=true){
  guide.setAttribute('y1',coords[i][1]);
  if(current!==k+'-'+i){
    if(current)for(const id of ['amount','change','selected'])animateOnce($(id),[{opacity:.6,transform:'translateY(3px)'},{opacity:1,transform:'none'}],160);
+   if(show)effects.play('year',i);
    current=k+'-'+i;
  }
  tip.hidden=!show;
@@ -102,7 +103,7 @@ function draw(){
    });
  }
 }
-buttons.forEach((btn,i)=>btn.onclick=()=>{k=i+1;draw()});
+buttons.forEach((btn,i)=>btn.onclick=()=>{if(k===i+1)return;k=i+1;effects.play('metric',k);draw()});
 slider.oninput=()=>select(+slider.value);graph.onpointerleave=e=>{if(e.pointerType==='mouse')tip.hidden=true};
 let measured=0;
 new ResizeObserver(()=>{if(measured!==graph.clientWidth){measured=graph.clientWidth;draw()}}).observe(graph.parentElement);

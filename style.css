@@ -60,3 +60,7 @@ nav a.current::after,nav a:hover::after{transform:scaleX(1)}
  #explore{grid-template-columns:1.25fr 1fr}
  #explore>div:first-child{grid-column:1/-1}
 }
+
+#sound:not([hidden]){display:inline-flex;align-items:center;gap:7px;min-height:40px;border:1px solid var(--line);border-radius:9px;font-size:13px;padding:8px 12px}
+#sound[aria-pressed=true]{color:#bf3900;background:#fff3ed;border-color:#ff8050}
+#sound[aria-pressed=true] .mute,#sound[aria-pressed=false] .wave{display:none}
