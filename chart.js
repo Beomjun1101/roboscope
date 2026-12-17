@@ -7,7 +7,6 @@ const units=['','억 원','개'], labels=['','매출액','사업체 수'];
 const amount=(v,k=1)=>fmt(v,k)+' '+units[k];
 const peak=data.map((_,i)=>i).slice(1).reduce((a,b)=>delta(b,1)>delta(a,1)?b:a);
 const gain=end[1]-first[1], period=first[0]+'–'+end[0];
-$('period').textContent=period;
 $('intro').textContent=year(0)+'부터 '+year(last)+'까지 국내 로봇산업의 변화를 살펴봅니다.';
 $('finding').textContent='매출은 매년 늘었고, 사업체 수는 '+year(last)+'에 줄었습니다.';
 $('result').textContent=year(0)+'부터 '+year(last)+'까지 총매출은 '+amount(gain)+' 늘었습니다. 증가율은 '+(gain/first[1]*100).toFixed(1)+'%입니다. 같은 기간 사업체 수는 '+fmt(first[2],2)+'개에서 '+fmt(end[2],2)+'개로 '+((end[2]/first[2]-1)*100).toFixed(1)+'% 늘었습니다.';
@@ -24,9 +23,6 @@ $('stats').innerHTML=[
 $('sourceText').textContent='제공된 「로봇산업 매출 현황」 CSV의 전체 소계 행을 사용했습니다. ('+period+')';
 $('table').innerHTML='<tr><th>연도</th><th>매출액(억 원)</th><th>사업체 수(개)</th></tr>'+data.map(([y,v,n])=>'<tr><td>'+y+'</td><td>'+fmt(v)+'</td><td>'+fmt(n,2)+'</td></tr>').join('');
 const slider=$('slider'),buttons=document.querySelectorAll('.tabs button');
-const modes=document.querySelectorAll('.modes button');
-let mode='line';
-modes.forEach(btn=>btn.onclick=()=>{if(mode===btn.dataset.mode)return;mode=btn.dataset.mode;draw()});
 let k=1,source='codap';
 const sources=document.querySelectorAll('.sources button');
 sources.forEach(btn=>btn.onclick=()=>{source=btn.dataset.source;draw()});
@@ -54,21 +50,23 @@ function select(i){
 function draw(){
  const colab=source==='colab';
  const metric=k===1?'sales':'firms';
- const file='charts/'+source+'-'+metric+(colab?'-'+mode:'')+'.png';
  const name=colab?'Google Colab':'CODAP';
- const type=colab&&mode==='bar'?'막대':'꺾은선';
  sources.forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.source===source));
  buttons.forEach((btn,i)=>{btn.classList.toggle('active',k===i+1);btn.setAttribute('aria-pressed',k===i+1)});
- modes.forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.mode===mode));
- document.querySelector('.modes').hidden=!colab;
  $('heading').textContent='연도별 '+labels[k]+' 추이';
- $('sourceCaption').textContent=name+'에서 내보낸 '+type+'그래프 · '+units[k];
- $('originalChart').alt=name+' '+type+'그래프. '+data.map((row,i)=>year(i)+' '+amount(row[k],k)).join(', ');
- $('originalChart').src=file;
- $('originalChart').classList.toggle('codapPlot',!colab);
- $('openChart').href=$('fullChart').href=$('savePlot').href=file;
+ $('sourceCaption').textContent=name+' 원본 · 세로축이 0에서 시작하지 않으므로 막대의 길이보다 눈금과 연도별 수치를 비교하세요.';
+ const ranges=k===1?{line:[90000,108000],bar:[75000,110000]}:{line:[4300,4550],bar:[4200,4600]};
+ for(const kind of ['line','bar']){
+   const type=kind==='line'?'꺾은선':'막대';
+   const file='charts/'+source+'-'+metric+'-'+kind+'.png?v=roc3';
+   const img=$(kind+'Image');
+   $(kind+'Scale').textContent=ranges[kind].map(v=>v.toLocaleString('ko-KR')).join('–')+' '+units[k];
+   img.alt=name+' '+labels[k]+' '+type+'그래프. '+data.map((row,i)=>year(i)+' '+amount(row[k],k)).join(', ');
+   img.src=file;
+   $(kind+'Open').href=$(kind+'Save').href=file;
+ }
  $('codap').hidden=colab;
- $('savePlot').hidden=!colab;
+ $('savePlots').hidden=!colab;
  select(+slider.value);
 }
 buttons.forEach((btn,i)=>btn.onclick=()=>{k=i+1;draw()});

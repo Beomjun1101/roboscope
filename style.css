@@ -92,3 +92,15 @@ nav a.current::after,nav a:hover::after{transform:scaleX(1)}
 #openChart{font-weight:600;color:#4a545c;padding:7px 0}
 #credit a:hover{text-decoration:underline}
 @media(max-width:550px){#credit{gap:6px}#credit a{font-size:12px}.sources button{font-size:15px}}
+
+.chartPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.chartPair figure{display:flex;flex-direction:column;margin:0;min-width:0}
+.chartPair figcaption{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;border-top:1px solid var(--line);padding:15px 0}
+.chartPair h3{font-size:17px}
+.chartPair span{font-size:13px;color:#555f66;font-variant-numeric:tabular-nums}
+.chartPair a{flex:1;display:grid;align-items:center;cursor:zoom-in}
+.chartPair img{display:block;width:100%;height:auto}
+#savePlots:not([hidden]){display:flex;gap:8px}
+#savePlots .download{font-size:13px}
+@media(max-width:850px){.chartPair{grid-template-columns:minmax(0,1fr)}.chartPair h3{font-size:15px}.chartPair span{font-size:12px}}
+@media(max-width:980px){.brand{font-size:18px;gap:5px}.brand svg{width:27px}nav{gap:11px}}
