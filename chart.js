@@ -20,7 +20,7 @@ $('stats').innerHTML=[
  [(end[0]-first[0])+'년간 매출 증가액','+'+fmt(gain),units[1],year(0)+' 대비 '+(gain/first[1]*100).toFixed(1)+'% 증가'],
  ['매출 증가액이 가장 큰 해',data[peak][0],'년','전년 대비 '+amount(delta(peak,1))+' 증가']
 ].map(([name,v,u,note],i)=>`<article><div class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="${icons[i]}"/></svg>${name}</div><div class="value"><b>${v}</b> ${u}</div><p>${note}</p></article>`).join('');
-$('sourceText').textContent='제공된 「로봇산업 매출 현황」 CSV의 전체 소계 행을 사용했습니다. ('+period+')';
+$('sourceText').textContent='KOSIS 「로봇산업 매출 현황」 CSV를 사용했습니다. ('+period+')';
 $('table').innerHTML='<tr><th>연도</th><th>매출액(억 원)</th><th>사업체 수(개)</th></tr>'+data.map(([y,v,n])=>'<tr><td>'+y+'</td><td>'+fmt(v)+'</td><td>'+fmt(n,2)+'</td></tr>').join('');
 const slider=$('slider'),buttons=document.querySelectorAll('.tabs button');
 let k=1,source='codap';
