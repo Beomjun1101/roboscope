@@ -64,3 +64,15 @@ nav a.current::after,nav a:hover::after{transform:scaleX(1)}
 #sound:not([hidden]){display:inline-flex;align-items:center;gap:7px;min-height:40px;border:1px solid var(--line);border-radius:9px;font-size:13px;padding:8px 12px}
 #sound[aria-pressed=true]{color:#bf3900;background:#fff3ed;border-color:#ff8050}
 #sound[aria-pressed=true] .mute,#sound[aria-pressed=false] .wave{display:none}
+
+#career{counter-reset:chapter;padding:0;border:0}
+.reflection{display:grid;grid-template-columns:1fr 3fr;gap:30px;border-top:1px solid var(--line);padding:35px 16px;counter-increment:chapter}
+.reflection h2::before{content:counter(chapter,decimal-leading-zero);display:block;color:#d94309;font:600 14px/1.5 monospace;letter-spacing:.06em;margin-bottom:6px}
+.reflection p{font-size:16px;line-height:1.9;color:#343c43;letter-spacing:-.018em;max-width:48em;overflow-wrap:anywhere}
+.reflection p+p{margin-top:15px}
+.reflection strong{color:#b43905}
+@media(max-width:960px){
+ .reflection{grid-template-columns:1fr;gap:14px;padding:26px 3px}
+ .reflection h2::before{display:inline;margin-right:10px}
+ .reflection p{font-size:15px;line-height:1.85}
+}

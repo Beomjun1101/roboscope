@@ -19,6 +19,9 @@ $('intro').textContent=year(0)+'부터 '+year(last)+'까지 국내 로봇산업�
 $('finding').textContent='매출은 매년 늘었고, 사업체 수는 '+year(last)+'에 줄었습니다.';
 $('result').textContent=year(0)+'부터 '+year(last)+'까지 총매출은 '+amount(gain)+' 늘었습니다. 증가율은 '+(gain/first[1]*100).toFixed(1)+'%입니다. 같은 기간 사업체 수는 '+fmt(first[2],2)+'개에서 '+fmt(end[2],2)+'개로 '+((end[2]/first[2]-1)*100).toFixed(1)+'% 늘었습니다.';
 $('compare').textContent=year(last)+'에는 전년보다 매출이 '+amount(delta(last,1))+' 늘었지만 사업체는 '+fmt(-delta(last,2),2)+'개 줄었습니다. 매출과 사업체 수가 항상 같은 방향으로 움직이지는 않았습니다.';
+const averageSales=row=>(row[1]/100/row[2]).toFixed(1);
+$('observations').textContent=`이번 탐구를 통해 국내 로봇산업의 성장 추세를 구체적인 수치로 확인할 수 있었다. ${year(0)}부터 ${year(last)}까지 국내 로봇산업의 전체 매출액은 약 ${(gain/first[1]*100).toFixed(1)}% 증가했지만, 같은 기간 사업체 수는 약 ${((end[2]/first[2]-1)*100).toFixed(1)}% 증가하였다. 특히 ${year(last)}에는 전년보다 매출액이 약 ${Math.round(delta(last,1)/100).toLocaleString('ko-KR')}억 원 늘었는데도 사업체 수는 오히려 ${-delta(last,2)}개 줄었다.`;
+$('averageSales').textContent=`사업체 한 곳당 매출은 어떻게 달라졌을까? 각 연도의 총매출액을 사업체 수로 나누어 보니, 사업체당 평균 매출액은 ${year(0)} 약 ${averageSales(first)}억 원에서 ${year(last)} 약 ${averageSales(end)}억 원으로 늘었다.`;
 const icons=['M3 20V9h4v11zm7 0V4h4v16zm7 0V7h4v13z','M2 18l7-7 4 4 9-10m-7 0h7v7','M3 5h18v16H3zM7 2v6m10-6v6M3 11h18m-12 5 2 2 4-4'];
 $('stats').innerHTML=[
  [year(last)+' 총매출',fmt(end[1]),units[1],year(0)+' 매출 '+amount(first[1])],
@@ -121,5 +124,5 @@ if('IntersectionObserver' in window&&!minimal.matches){
      animateOnce(entry.target,[{opacity:.45,transform:'translateY(10px)'},{opacity:1,transform:'none'}],410);
    });
  },{threshold:.12});
- document.querySelectorAll('#stats article,#conclusion,#career,#source').forEach(el=>reveal.observe(el));
+ document.querySelectorAll('#stats article,#conclusion,.reflection,#source').forEach(el=>reveal.observe(el));
 }
