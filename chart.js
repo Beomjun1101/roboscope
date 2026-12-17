@@ -58,7 +58,7 @@ function draw(){
  const ranges=k===1?{line:[90000,108000],bar:[75000,110000]}:{line:[4300,4550],bar:[4200,4600]};
  for(const kind of ['line','bar']){
    const type=kind==='line'?'꺾은선':'막대';
-   const file='charts/'+source+'-'+metric+'-'+kind+'.png?v=roc3';
+   const file='charts/'+source+'-'+metric+'-'+kind+'.png?v=roc5';
    const img=$(kind+'Image');
    $(kind+'Scale').textContent=ranges[kind].map(v=>v.toLocaleString('ko-KR')).join('–')+' '+units[k];
    img.alt=name+' '+labels[k]+' '+type+'그래프. '+data.map((row,i)=>year(i)+' '+amount(row[k],k)).join(', ');
